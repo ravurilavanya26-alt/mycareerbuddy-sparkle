@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, X, Sparkles } from "lucide-react";
 
-const NAV = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Information Hub", href: "#hub" },
-  { label: "Skill Development", href: "#skills" },
+type NavItem = { label: string; href?: string; to?: string };
+
+const NAV: NavItem[] = [
+  { label: "Home", to: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Information Hub", to: "/information-hub" },
+  { label: "Skill Development", href: "/#skills" },
 ];
 
 export function SiteNav() {
@@ -19,6 +22,28 @@ export function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const renderLink = (item: NavItem, onClick?: () => void, className?: string) => {
+    if (item.to) {
+      return (
+        <Link to={item.to} onClick={onClick} className={className}>
+          <span className="relative z-10">{item.label}</span>
+          <span className="absolute inset-0 -z-0 scale-90 rounded-full bg-secondary/0 opacity-0 transition-all duration-300 hover:scale-100 hover:bg-secondary/70 hover:opacity-100" />
+        </Link>
+      );
+    }
+    return (
+      <a href={item.href} onClick={onClick} className={className}>
+        <span className="relative z-10">{item.label}</span>
+        <span className="absolute inset-0 -z-0 scale-90 rounded-full bg-secondary/0 opacity-0 transition-all duration-300 hover:scale-100 hover:bg-secondary/70 hover:opacity-100" />
+      </a>
+    );
+  };
+
+  const desktopLinkCls =
+    "relative rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-foreground";
+  const mobileLinkCls =
+    "relative block rounded-xl px-4 py-3 text-base font-semibold text-foreground/85 hover:bg-secondary/70";
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
       <nav
@@ -26,7 +51,7 @@ export function SiteNav() {
           scrolled ? "glass-strong" : "glass"
         }`}
       >
-        <a href="#home" className="flex min-w-0 items-center gap-2.5">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-warm shadow-glow">
             <Sparkles className="h-5 w-5 text-white" strokeWidth={2.5} />
             <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-accent ring-2 ring-background" />
@@ -34,19 +59,11 @@ export function SiteNav() {
           <span className="truncate font-display text-lg font-extrabold tracking-tight sm:text-xl">
             My<span className="text-gradient">Career</span>Buddy
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {NAV.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                className="relative rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-foreground"
-              >
-                <span className="relative z-10">{item.label}</span>
-                <span className="absolute inset-0 -z-0 scale-90 rounded-full bg-secondary/0 opacity-0 transition-all duration-300 hover:scale-100 hover:bg-secondary/70 hover:opacity-100" />
-              </a>
-            </li>
+            <li key={item.label}>{renderLink(item, undefined, desktopLinkCls)}</li>
           ))}
         </ul>
 
@@ -63,15 +80,7 @@ export function SiteNav() {
         <div className="mx-auto mt-2 max-w-6xl rounded-2xl glass-strong p-3 md:hidden">
           <ul className="flex flex-col">
             {NAV.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-base font-semibold text-foreground/85 hover:bg-secondary/70"
-                >
-                  {item.label}
-                </a>
-              </li>
+              <li key={item.label}>{renderLink(item, () => setOpen(false), mobileLinkCls)}</li>
             ))}
           </ul>
         </div>
