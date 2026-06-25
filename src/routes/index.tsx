@@ -12,6 +12,13 @@ import {
   Compass,
   Brain,
   Quote,
+  Eye,
+  Flag,
+  Palette,
+  Code,
+  Stethoscope,
+  Briefcase,
+  Globe,
 } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { Reveal } from "@/components/Reveal";
