@@ -133,33 +133,20 @@ function Home() {
               discover and design the future you love.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <div className="flex -space-x-2">
-                {["bg-warm", "bg-cool", "bg-sun", "bg-warm"].map((b, i) => (
-                  <span
-                    key={i}
-                    className={`grid h-10 w-10 place-items-center rounded-full ${b} text-white ring-4 ring-background`}
-                  >
-                    <Star className="h-4 w-4" fill="currentColor" />
-                  </span>
-                ))}
-              </div>
-              <div>
-                <div className="font-display text-2xl font-extrabold text-foreground">10k+</div>
-                <div className="text-sm text-foreground/60">young dreamers inspired</div>
-              </div>
-            </div>
-
-            <div className="mt-10 grid grid-cols-3 gap-3 sm:max-w-md">
+            <div className="mt-8 flex flex-wrap gap-2.5">
               {[
-                { n: "120+", l: "Career Paths" },
-                { n: "50+", l: "Skill Tracks" },
-                { n: "4.9★", l: "Loved by Students" },
-              ].map((s) => (
-                <div key={s.l} className="glass rounded-2xl p-3 text-center">
-                  <div className="font-display text-xl font-extrabold text-gradient">{s.n}</div>
-                  <div className="mt-0.5 text-[11px] font-medium text-foreground/60">{s.l}</div>
-                </div>
+                { icon: BookOpen, label: "Discover" },
+                { icon: Compass, label: "Explore" },
+                { icon: Rocket, label: "Grow" },
+                { icon: Heart, label: "Inspire" },
+              ].map((p) => (
+                <span
+                  key={p.label}
+                  className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-sm font-semibold text-foreground/80 transition-transform hover:-translate-y-0.5"
+                >
+                  <p.icon className="h-4 w-4 text-plum" />
+                  {p.label}
+                </span>
               ))}
             </div>
           </div>
