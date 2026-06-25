@@ -299,25 +299,218 @@ function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Achievement strip */}
+      {/* VISION & MISSION */}
+      <section className="relative py-20 sm:py-28">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute right-10 top-10 h-64 w-64 animate-blob bg-lilac/30 blur-3xl" />
+          <div className="absolute left-10 bottom-10 h-72 w-72 animate-blob bg-peach/30 blur-3xl [animation-delay:-8s]" />
+          {/* floating educational icons */}
+          <BookOpen className="absolute left-[8%] top-16 h-7 w-7 animate-float text-coral/60" />
+          <GraduationCap className="absolute right-[12%] top-28 h-8 w-8 animate-float-slow text-plum/60" />
+          <Lightbulb className="absolute left-[20%] bottom-20 h-6 w-6 animate-float text-peach/70 [animation-delay:-3s]" />
+          <Compass className="absolute right-[8%] bottom-16 h-7 w-7 animate-float-slow text-lilac/70" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <div className="mt-12 grid gap-6 rounded-3xl glass-strong p-6 sm:grid-cols-4 sm:p-8">
-              {[
-                { n: "98%", l: "Feel more confident" },
-                { n: "120+", l: "Careers introduced" },
-                { n: "30 min", l: "A day to grow" },
-                { n: "∞", l: "Possibilities ahead" },
-              ].map((s) => (
-                <div key={s.l} className="text-center">
-                  <div className="font-display text-3xl font-black text-gradient sm:text-4xl">
-                    {s.n}
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-foreground/65">{s.l}</div>
-                </div>
-              ))}
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-plum">
+                <Eye className="h-3.5 w-3.5" /> Vision & Mission
+              </span>
+              <h2 className="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">
+                Why <span className="text-gradient">MyCareerBuddy</span> exists
+              </h2>
+              <p className="mt-3 text-foreground/65">
+                A friendly companion guiding every student to discover their unique path.
+              </p>
             </div>
           </Reveal>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <Reveal>
+              <div className="group relative h-full overflow-hidden rounded-3xl glass-strong p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
+                <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-warm opacity-40 blur-2xl transition-opacity group-hover:opacity-70" />
+                <div className="relative">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-warm text-white shadow-soft">
+                    <Eye className="h-7 w-7" />
+                  </div>
+                  <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight">Our Vision</h3>
+                  <p className="mt-3 text-foreground/70 leading-relaxed">
+                    A world where every student feels seen, supported and excited about the
+                    future — empowered to choose a path that truly reflects who they are.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="group relative h-full overflow-hidden rounded-3xl glass-strong p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
+                <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-cool opacity-40 blur-2xl transition-opacity group-hover:opacity-70" />
+                <div className="relative">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-cool text-white shadow-soft">
+                    <Flag className="h-7 w-7" />
+                  </div>
+                  <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight">Our Mission</h3>
+                  <p className="mt-3 text-foreground/70 leading-relaxed">
+                    To spark career awareness early through gentle guidance, real stories and
+                    joyful learning — making the journey from classroom to career feel possible
+                    for every young mind.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SUCCESS JOURNEY TIMELINE */}
+      <section className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-plum">
+                <Rocket className="h-3.5 w-3.5" /> Success Journey
+              </span>
+              <h2 className="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">
+                Your path, <span className="text-gradient">step by step</span>
+              </h2>
+              <p className="mt-3 text-foreground/65">
+                A gentle roadmap from a curious thought to a confident step into your future.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="relative mt-16">
+            {/* center line on desktop */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-6 top-0 hidden h-full w-0.5 bg-gradient-to-b from-coral/40 via-pink/40 to-lilac/40 md:left-1/2 md:block"
+            />
+            <ol className="space-y-10">
+              {[
+                {
+                  icon: Lightbulb,
+                  title: "Spark Curiosity",
+                  body: "It starts with a question — what excites you, what makes you wonder?",
+                  tone: "bg-sun",
+                },
+                {
+                  icon: Compass,
+                  title: "Explore Possibilities",
+                  body: "Discover careers and ideas you never knew existed, at your own pace.",
+                  tone: "bg-cool",
+                },
+                {
+                  icon: BookOpen,
+                  title: "Learn & Grow",
+                  body: "Build the mindset, knowledge and gentle habits that shape future-you.",
+                  tone: "bg-warm",
+                },
+                {
+                  icon: Target,
+                  title: "Choose Your Path",
+                  body: "Pick a direction that feels truly yours — guided, not pressured.",
+                  tone: "bg-cool",
+                },
+                {
+                  icon: Trophy,
+                  title: "Shine Bright",
+                  body: "Step into your future with confidence, curiosity and courage.",
+                  tone: "bg-warm",
+                },
+              ].map((step, i) => (
+                <Reveal key={step.title} delay={i * 90}>
+                  <li
+                    className={`relative grid items-center gap-5 md:grid-cols-2 md:gap-10 ${
+                      i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
+                    }`}
+                  >
+                    <div
+                      className={`group relative rounded-3xl glass-strong p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-glow ${
+                        i % 2 === 1 ? "md:text-right" : ""
+                      }`}
+                    >
+                      <div
+                        className={`inline-grid h-12 w-12 place-items-center rounded-2xl ${step.tone} text-white shadow-soft`}
+                      >
+                        <step.icon className="h-6 w-6" />
+                      </div>
+                      <h3 className="mt-4 font-display text-xl font-extrabold tracking-tight">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-foreground/65 leading-relaxed">
+                        {step.body}
+                      </p>
+                    </div>
+
+                    {/* dot on the line */}
+                    <div className="hidden md:flex md:items-center md:justify-center">
+                      <span
+                        className={`relative grid h-12 w-12 place-items-center rounded-full ${step.tone} text-white ring-8 ring-background shadow-glow`}
+                      >
+                        <span className="absolute inset-0 animate-ping rounded-full bg-current opacity-20" />
+                        <step.icon className="relative h-5 w-5" />
+                      </span>
+                    </div>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* CAREER AWARENESS THEMED VISUAL CARDS */}
+      <section className="relative py-20 sm:py-28">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <Sparkles className="absolute left-[6%] top-20 h-5 w-5 animate-float text-coral/60" />
+          <Star className="absolute right-[10%] top-32 h-5 w-5 animate-float-slow text-plum/50" />
+          <Heart className="absolute left-1/2 bottom-10 h-5 w-5 animate-float text-pink/60 [animation-delay:-4s]" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-5">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-plum">
+                <Compass className="h-3.5 w-3.5" /> Career Awareness
+              </span>
+              <h2 className="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">
+                Worlds of <span className="text-gradient">possibility</span>
+              </h2>
+              <p className="mt-3 text-foreground/65">
+                Peek into different career universes and notice which one makes your heart light up.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { icon: Palette, title: "Creative Arts", body: "Design, music, film and storytelling.", tone: "bg-warm" },
+              { icon: Code, title: "Technology", body: "Coding, AI, robotics and the digital world.", tone: "bg-cool" },
+              { icon: Stethoscope, title: "Healthcare", body: "Healing, helping and caring for others.", tone: "bg-sun" },
+              { icon: Briefcase, title: "Business", body: "Ideas, leadership and building ventures.", tone: "bg-cool" },
+              { icon: Globe, title: "Social Impact", body: "Make a difference in your community and world.", tone: "bg-warm" },
+              { icon: Brain, title: "Science & Research", body: "Discover, question and explore the unknown.", tone: "bg-sun" },
+            ].map((c, i) => (
+              <Reveal key={c.title} delay={i * 70}>
+                <div className="group relative h-full overflow-hidden rounded-3xl glass-strong p-6 transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
+                  <div
+                    className={`absolute -right-10 -top-10 h-32 w-32 rounded-full ${c.tone} opacity-40 blur-2xl transition-opacity group-hover:opacity-70`}
+                  />
+                  <div className="relative">
+                    <div className={`grid h-12 w-12 place-items-center rounded-2xl ${c.tone} text-white shadow-soft`}>
+                      <c.icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight">
+                      {c.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-foreground/65 leading-relaxed">{c.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
