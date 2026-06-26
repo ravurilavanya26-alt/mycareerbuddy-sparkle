@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SkillDevelopmentRouteImport } from './routes/skill-development'
 import { Route as InformationHubRouteImport } from './routes/information-hub'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SkillDevelopmentRoute = SkillDevelopmentRouteImport.update({
+  id: '/skill-development',
+  path: '/skill-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InformationHubRoute = InformationHubRouteImport.update({
   id: '/information-hub',
   path: '/information-hub',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/information-hub': typeof InformationHubRoute
+  '/skill-development': typeof SkillDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/information-hub': typeof InformationHubRoute
+  '/skill-development': typeof SkillDevelopmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/information-hub': typeof InformationHubRoute
+  '/skill-development': typeof SkillDevelopmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/information-hub'
+  fullPaths: '/' | '/information-hub' | '/skill-development'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/information-hub'
-  id: '__root__' | '/' | '/information-hub'
+  to: '/' | '/information-hub' | '/skill-development'
+  id: '__root__' | '/' | '/information-hub' | '/skill-development'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   InformationHubRoute: typeof InformationHubRoute
+  SkillDevelopmentRoute: typeof SkillDevelopmentRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/skill-development': {
+      id: '/skill-development'
+      path: '/skill-development'
+      fullPath: '/skill-development'
+      preLoaderRoute: typeof SkillDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/information-hub': {
       id: '/information-hub'
       path: '/information-hub'
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   InformationHubRoute: InformationHubRoute,
+  SkillDevelopmentRoute: SkillDevelopmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
