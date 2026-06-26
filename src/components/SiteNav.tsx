@@ -8,7 +8,7 @@ const NAV: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "About", href: "/#about" },
   { label: "Information Hub", to: "/information-hub" },
-  { label: "Skill Development", href: "/#skills" },
+  { label: "Skill Development", to: "/skill-development" },
 ];
 
 export function SiteNav() {
