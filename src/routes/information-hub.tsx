@@ -28,6 +28,13 @@ import {
   Award,
   Rocket,
   Lightbulb,
+  Scale,
+  Plane,
+  Pencil,
+  ChefHat,
+  ShieldCheck,
+  Code2,
+  School,
 } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { Reveal } from "@/components/Reveal";
@@ -39,12 +46,12 @@ export const Route = createFileRoute("/information-hub")({
       {
         name: "description",
         content:
-          "Explore career options after 10th — streams, sub-branches and detailed guidance for every path.",
+          "Explore career options after 10th and after 12th — streams, sub-branches and detailed guidance for every path.",
       },
       { property: "og:title", content: "Information Hub — MyCareerBuddy" },
       {
         property: "og:description",
-        content: "Interactive career guidance for students after 10th class.",
+        content: "Interactive career guidance for students after 10th and 12th class.",
       },
     ],
   }),
@@ -88,13 +95,15 @@ type Option = {
   detail?: Detail;
 };
 
+type Level = "10" | "12";
+
 const TONE: Record<"warm" | "cool" | "sun", string> = {
   warm: "bg-warm",
   cool: "bg-cool",
   sun: "bg-sun",
 };
 
-const OPTIONS: Option[] = [
+const OPTIONS_AFTER_10: Option[] = [
   {
     id: "science",
     name: "Science Stream",
@@ -394,13 +403,7 @@ const OPTIONS: Option[] = [
           ],
           scope:
             "Humanities graduates lead in policy, law, media and social impact — fields where ideas shape the world.",
-          skills: [
-            "Critical reading",
-            "Strong writing",
-            "Empathy",
-            "Public speaking",
-            "Research",
-          ],
+          skills: ["Critical reading", "Strong writing", "Empathy", "Public speaking", "Research"],
         },
       },
       {
@@ -434,13 +437,7 @@ const OPTIONS: Option[] = [
           ],
           scope:
             "Mental health and human-centred design are rapidly growing fields — psychology graduates are in demand worldwide.",
-          skills: [
-            "Empathy",
-            "Active listening",
-            "Observation",
-            "Patience",
-            "Communication",
-          ],
+          skills: ["Empathy", "Active listening", "Observation", "Patience", "Communication"],
         },
       },
       {
@@ -452,7 +449,13 @@ const OPTIONS: Option[] = [
         detail: {
           about:
             "A literature-focused humanities path — perfect for writers, translators, teachers and creators of culture.",
-          subjects: ["English Literature", "Sanskrit / Hindi / Telugu / Foreign Language", "History", "Optional Humanities", "English"],
+          subjects: [
+            "English Literature",
+            "Sanskrit / Hindi / Telugu / Foreign Language",
+            "History",
+            "Optional Humanities",
+            "English",
+          ],
           whoShould: [
             "Lovers of books, stories and languages",
             "Aspiring authors, journalists and translators",
@@ -491,7 +494,13 @@ const OPTIONS: Option[] = [
         detail: {
           about:
             "A creative path for students whose talents shine through painting, music, dance, theatre or design.",
-          subjects: ["Fine Arts / Music / Dance", "History of Art", "English", "Optional Humanities", "Second Language"],
+          subjects: [
+            "Fine Arts / Music / Dance",
+            "History of Art",
+            "English",
+            "Optional Humanities",
+            "Second Language",
+          ],
           whoShould: [
             "Naturally creative and expressive students",
             "Performers, artists and designers in the making",
@@ -738,30 +747,517 @@ const OPTIONS: Option[] = [
   },
 ];
 
+const OPTIONS_AFTER_12: Option[] = [
+  {
+    id: "engineering",
+    name: "Engineering (B.E / B.Tech)",
+    tagline: "Build the technology of tomorrow",
+    icon: Cpu,
+    tone: "warm",
+    detail: {
+      about:
+        "A 4-year undergraduate engineering degree across many specialisations — the most popular STEM path for MPC students.",
+      eligibility: "12th with PCM (minimum 45–60%)",
+      duration: "4 years",
+      admission: "JEE Main, JEE Advanced, BITSAT, EAMCET, state CETs",
+      subjects: ["Mathematics", "Physics", "Programming", "Specialisation Core", "Project Work"],
+      whoShould: [
+        "Problem solvers with strong maths and logic",
+        "Curious tinkerers who love how things work",
+        "Aspirants of tech, core or research careers",
+      ],
+      exams: ["JEE Main", "JEE Advanced", "BITSAT", "VITEEE", "SRMJEEE", "State EAMCET / KCET"],
+      courses: [
+        "Computer Science & AI / Data Science",
+        "Electronics & Communication",
+        "Mechanical / Civil / Electrical",
+        "Aerospace, Robotics, Biotech, Chemical",
+      ],
+      careers: [
+        "Software / Product Engineer",
+        "Core Engineer (Mech / Civil / EEE)",
+        "Data Scientist & AI Engineer",
+        "Research Scholar (MS / PhD)",
+        "Tech Entrepreneur",
+      ],
+      scope:
+        "Engineering remains a top global career — with booming demand in AI, cloud, EVs, semiconductors and sustainable tech.",
+      skills: ["Problem solving", "Coding", "Mathematical thinking", "Teamwork", "Continuous learning"],
+    },
+  },
+  {
+    id: "medical",
+    name: "Medical & Allied Health",
+    tagline: "MBBS, BDS, Pharmacy, Nursing & more",
+    icon: Stethoscope,
+    tone: "cool",
+    detail: {
+      about:
+        "Healthcare degrees for BiPC students — from MBBS and dentistry to pharmacy, nursing, physiotherapy and allied sciences.",
+      eligibility: "12th with PCB / PCMB (50%+; 50%+ in PCB)",
+      duration: "4 to 5.5 years (incl. internship)",
+      admission: "NEET-UG (MBBS/BDS/AYUSH), institute-level for others",
+      subjects: ["Anatomy", "Physiology", "Biochemistry", "Pharmacology", "Clinical Practice"],
+      whoShould: [
+        "Students committed to long-term medical study",
+        "Empathetic learners who want to help people",
+        "Aspirants of clinical or research healthcare careers",
+      ],
+      exams: ["NEET-UG", "AIIMS / JIPMER (via NEET)", "AACCP for Pharmacy", "State Nursing Entrance"],
+      courses: [
+        "MBBS, BDS, BAMS, BHMS",
+        "B.Pharm / Pharm.D",
+        "B.Sc Nursing",
+        "BPT (Physiotherapy), B.Sc Allied Health",
+      ],
+      careers: [
+        "Doctor / Surgeon / Specialist",
+        "Dentist",
+        "Pharmacist",
+        "Nurse Practitioner",
+        "Physiotherapist",
+      ],
+      scope:
+        "Healthcare is a recession-proof, globally respected career with strong demand in India, the Middle East, UK and beyond.",
+      skills: ["Empathy", "Stamina & resilience", "Sharp memory", "Decision making", "Communication"],
+    },
+  },
+  {
+    id: "commerce-mgmt",
+    name: "Commerce & Management",
+    tagline: "B.Com, BBA, CA, CS, CMA",
+    icon: Briefcase,
+    tone: "sun",
+    detail: {
+      about:
+        "Undergraduate and professional commerce paths leading to careers in finance, accounting, business and management.",
+      eligibility: "12th in any stream (Commerce preferred)",
+      duration: "3 to 5 years",
+      admission: "CUET, IPMAT, CA Foundation, CSEET, institute-level",
+      subjects: ["Accountancy", "Economics", "Business Studies", "Taxation", "Management"],
+      whoShould: [
+        "Students who enjoy business, money and strategy",
+        "Aspirants of CA, CS, CMA, CFA",
+        "Future managers and entrepreneurs",
+      ],
+      exams: ["CUET", "IPMAT (IIM)", "NPAT", "CA Foundation", "CSEET", "CMA Foundation"],
+      courses: [
+        "B.Com (General / Honours / Analytics)",
+        "BBA / BMS / BBM",
+        "Integrated MBA (IPM)",
+        "CA, CS, CMA",
+      ],
+      careers: [
+        "Chartered Accountant",
+        "Investment Banker / Analyst",
+        "Marketing & HR Manager",
+        "Entrepreneur / Consultant",
+        "Banking & Finance Professional",
+      ],
+      scope:
+        "Finance, fintech, consulting and global capability centres are hiring commerce graduates at record pace.",
+      skills: ["Numerical ability", "Communication", "Leadership", "Analytical thinking", "Ethics"],
+    },
+  },
+  {
+    id: "law",
+    name: "Law (BA LLB / BBA LLB)",
+    tagline: "Justice, policy & corporate law",
+    icon: Scale,
+    tone: "warm",
+    detail: {
+      about:
+        "A 5-year integrated law degree — preparing students for litigation, corporate law, judiciary and policy work.",
+      eligibility: "12th in any stream (45%+)",
+      duration: "5 years (integrated)",
+      admission: "CLAT, AILET, LSAT India, university entrance",
+      subjects: ["Constitutional Law", "Criminal Law", "Contract Law", "Corporate Law", "Jurisprudence"],
+      whoShould: [
+        "Strong readers and confident speakers",
+        "Students passionate about justice and society",
+        "Aspirants of judiciary, corporate or civil services",
+      ],
+      exams: ["CLAT", "AILET", "LSAT India", "SLAT", "MH CET Law"],
+      courses: [
+        "BA LLB (Hons)",
+        "BBA LLB (Hons)",
+        "B.Com LLB",
+        "B.Sc LLB",
+      ],
+      careers: [
+        "Advocate / Litigator",
+        "Corporate Lawyer",
+        "Judicial Officer / Judge",
+        "Legal Consultant",
+        "Civil Services (UPSC)",
+      ],
+      scope:
+        "India's growing economy and global compliance landscape have made lawyers highly sought-after in firms, MNCs and government.",
+      skills: ["Critical reasoning", "Public speaking", "Reading & writing", "Ethics", "Research"],
+    },
+  },
+  {
+    id: "arts-humanities-12",
+    name: "Arts & Humanities",
+    tagline: "BA in History, Psychology, Sociology, Economics",
+    icon: BookOpen,
+    tone: "cool",
+    detail: {
+      about:
+        "A 3-year BA degree across humanities and social sciences — flexible, intellectually rich and a strong foundation for civil services and research.",
+      eligibility: "12th in any stream",
+      duration: "3 years (4 yrs Hons under NEP)",
+      admission: "CUET-UG, university merit",
+      subjects: ["History", "Political Science", "Psychology", "Sociology", "Economics", "Languages"],
+      whoShould: [
+        "Curious readers and thinkers",
+        "Aspirants of UPSC, journalism, academia",
+        "Students drawn to people and society",
+      ],
+      exams: ["CUET-UG", "DUET", "JNUEE", "TISS-NET (later)"],
+      courses: [
+        "BA (Hons) Psychology / Economics / History / Pol Sci",
+        "BA Liberal Arts",
+        "BA Mass Communication",
+        "BA Social Work",
+      ],
+      careers: [
+        "Civil Servant",
+        "Psychologist & Counsellor",
+        "Journalist / Editor",
+        "Policy Researcher",
+        "Academician",
+      ],
+      scope:
+        "Humanities graduates lead in policy, media, ed-tech, UX research and social impact — fields growing rapidly worldwide.",
+      skills: ["Critical reading", "Empathy", "Writing", "Research", "Communication"],
+    },
+  },
+  {
+    id: "pure-sciences",
+    name: "Pure Sciences (B.Sc)",
+    tagline: "Physics, Chemistry, Maths, Biology & more",
+    icon: Microscope,
+    tone: "sun",
+    detail: {
+      about:
+        "A research-oriented 3-year B.Sc degree — the foundation for higher studies and careers in science and technology.",
+      eligibility: "12th with Science (PCM / PCB / PCMB)",
+      duration: "3 years (4 yrs Hons under NEP)",
+      admission: "CUET-UG, NEST, IISER Aptitude, university merit",
+      subjects: ["Core science specialisation", "Mathematics / Statistics", "Lab Practicals", "Computing"],
+      whoShould: [
+        "Curious scientific minds",
+        "Aspirants of research, teaching or MS abroad",
+        "Students who enjoy depth over breadth",
+      ],
+      exams: ["CUET-UG", "NEST", "IISER Aptitude", "ISI Admission Test"],
+      courses: [
+        "B.Sc Physics / Chemistry / Maths",
+        "B.Sc Biotechnology / Microbiology",
+        "B.Sc Statistics / Data Science",
+        "Integrated M.Sc / BS-MS",
+      ],
+      careers: [
+        "Research Scientist",
+        "Data Analyst / Scientist",
+        "Lab Specialist",
+        "Educator / Professor",
+        "Scientific Consultant",
+      ],
+      scope:
+        "Pure sciences power R&D, pharma, biotech, AI and academia — with strong global demand for skilled scientists.",
+      skills: ["Curiosity", "Patience", "Analytical thinking", "Research mindset", "Precision"],
+    },
+  },
+  {
+    id: "design",
+    name: "Design (B.Des / Fashion / UX)",
+    tagline: "NID, NIFT, product, UX, fashion & graphic design",
+    icon: Pencil,
+    tone: "warm",
+    detail: {
+      about:
+        "A creative, studio-based 4-year degree in design — covering product, communication, fashion, UX and beyond.",
+      eligibility: "12th in any stream",
+      duration: "4 years",
+      admission: "NID DAT, NIFT Entrance, UCEED, NATA (Arch), private institute tests",
+      subjects: ["Design Thinking", "Sketching", "Studio Projects", "Material & Process", "User Research"],
+      whoShould: [
+        "Visually creative and observant students",
+        "Storytellers who think in form and colour",
+        "Aspirants of design-led product companies",
+      ],
+      exams: ["NID DAT", "NIFT Entrance", "UCEED", "CEED (later)", "Pearl, Srishti tests"],
+      courses: [
+        "B.Des Product / Communication / UX",
+        "B.Des Fashion / Textile / Accessory",
+        "BFA (Applied / Fine Arts)",
+        "B.Arch (NATA)",
+      ],
+      careers: [
+        "UX / Product Designer",
+        "Fashion Designer",
+        "Graphic / Brand Designer",
+        "Industrial Designer",
+        "Design Entrepreneur",
+      ],
+      scope:
+        "Design is one of the fastest-growing creative careers — with strong demand in tech, fashion, lifestyle and consumer brands.",
+      skills: ["Creativity", "Visual thinking", "Empathy for users", "Craft & detail", "Communication"],
+    },
+  },
+  {
+    id: "bca-it",
+    name: "Computer Applications (BCA)",
+    tagline: "Software, apps and IT careers",
+    icon: Code2,
+    tone: "cool",
+    detail: {
+      about:
+        "A 3-year BCA degree — a practical, software-focused alternative to B.Tech CSE, often pursued with MCA later.",
+      eligibility: "12th in any stream (Maths preferred)",
+      duration: "3 years",
+      admission: "CUET, university entrance, institute-level",
+      subjects: ["Programming", "Data Structures", "Databases", "Web Development", "Networking"],
+      whoShould: [
+        "Students who love coding without heavy engineering math",
+        "Aspirants of IT services, product and startup roles",
+        "Future MCA / MBA candidates",
+      ],
+      exams: ["CUET-UG", "SET", "IPU CET", "Symbiosis / Christ tests"],
+      courses: [
+        "BCA (General / Cloud / Data Science / Cyber)",
+        "B.Sc IT / Computer Science",
+        "Integrated BCA + MCA",
+      ],
+      careers: [
+        "Software Developer",
+        "Web / App Developer",
+        "Database Administrator",
+        "Cyber Security Analyst",
+        "IT Consultant",
+      ],
+      scope:
+        "Global IT services and the SaaS / product boom keep BCA graduates in high demand across roles and geographies.",
+      skills: ["Coding", "Logical thinking", "Curiosity for tech", "Teamwork", "Continuous learning"],
+    },
+  },
+  {
+    id: "hotel-mgmt",
+    name: "Hotel Management & Hospitality",
+    tagline: "Hotels, travel, cruise & culinary careers",
+    icon: ChefHat,
+    tone: "sun",
+    detail: {
+      about:
+        "A 3–4 year degree in hospitality, hotel operations, culinary arts and travel — perfect for warm, service-driven personalities.",
+      eligibility: "12th in any stream (50%+)",
+      duration: "3 to 4 years",
+      admission: "NCHMCT JEE, institute-level entrance",
+      subjects: ["Front Office", "Food Production", "F&B Service", "Housekeeping", "Tourism & Travel"],
+      whoShould: [
+        "People-loving, energetic students",
+        "Aspirants of global hospitality careers",
+        "Creative cooks and event planners",
+      ],
+      exams: ["NCHMCT JEE", "IIHM eCHAT", "Oberoi STEP", "Institute tests"],
+      courses: [
+        "B.Sc Hospitality & Hotel Management",
+        "BHM (Bachelor of Hotel Management)",
+        "B.Sc Culinary Arts",
+        "BBA Tourism & Travel",
+      ],
+      careers: [
+        "Hotel Manager",
+        "Chef / Culinary Specialist",
+        "Cruise / Airline Hospitality",
+        "Event & Banquet Manager",
+        "Hospitality Entrepreneur",
+      ],
+      scope:
+        "Global tourism, luxury hotels, cruise lines and experiential travel are creating roles worldwide for trained hospitality talent.",
+      skills: ["Customer service", "Stamina", "Cultural awareness", "Teamwork", "Multitasking"],
+    },
+  },
+  {
+    id: "defence",
+    name: "Defence & Civil Services",
+    tagline: "NDA, CDS, UPSC & state services",
+    icon: ShieldCheck,
+    tone: "warm",
+    detail: {
+      about:
+        "Prestigious paths to serve the nation — National Defence Academy after 12th, and Civil Services through graduation.",
+      eligibility: "12th (PCM for NDA Air Force / Navy)",
+      duration: "3 years (NDA) | 2+ years prep for UPSC",
+      admission: "NDA Exam (UPSC), CDS (after graduation), UPSC Civil Services",
+      whoShould: [
+        "Disciplined, fit and patriotic students",
+        "Aspirants of armed forces or administrative leadership",
+        "Strong all-rounders with grit",
+      ],
+      exams: ["NDA & NA Exam", "CDS", "AFCAT", "UPSC Civil Services", "State PSCs"],
+      courses: [
+        "BA / B.Sc / B.Tech at NDA (3 years)",
+        "Indian Military / Naval / Air Force Academy",
+        "BA / B.Sc + UPSC preparation",
+      ],
+      careers: [
+        "Army / Navy / Air Force Officer",
+        "IAS / IPS / IFS Officer",
+        "State Civil Services",
+        "Para-military Officer",
+        "Diplomatic Service",
+      ],
+      scope:
+        "Defence and civil services offer unmatched prestige, lifelong stability and the chance to lead at the highest national level.",
+      skills: ["Discipline", "Physical fitness", "Leadership", "Decision making", "Integrity"],
+    },
+  },
+  {
+    id: "agriculture-12",
+    name: "Agriculture & Allied (B.Sc)",
+    tagline: "Agri, horticulture, dairy, fisheries",
+    icon: Sprout,
+    tone: "cool",
+    detail: {
+      about:
+        "4-year B.Sc (Hons) degrees in agriculture and allied sciences — ideal for BiPC students keen on food security and rural innovation.",
+      eligibility: "12th with PCB / PCMB",
+      duration: "4 years (Hons)",
+      admission: "ICAR AIEEA UG, EAMCET (Agri), state agri university CETs",
+      subjects: ["Agronomy", "Soil Science", "Horticulture", "Animal Husbandry", "Agri-business"],
+      whoShould: [
+        "Students passionate about farming and food",
+        "Rural-rooted innovators and agri-entrepreneurs",
+        "Aspirants of ICAR / state agri jobs",
+      ],
+      exams: ["ICAR AIEEA UG", "EAMCET Agri", "State Agriculture CETs"],
+      courses: [
+        "B.Sc (Hons) Agriculture",
+        "B.Sc Horticulture",
+        "B.V.Sc & A.H.",
+        "B.F.Sc (Fisheries) / B.Sc Dairy Tech",
+      ],
+      careers: [
+        "Agriculture Officer",
+        "Horticulturist",
+        "Veterinarian",
+        "Agri-business Manager",
+        "Agri-tech Entrepreneur",
+      ],
+      scope:
+        "Agri-tech, sustainable farming and global food security are creating well-paid, future-ready careers in agriculture.",
+      skills: ["Field aptitude", "Observation", "Tech adoption", "Patience", "Entrepreneurship"],
+    },
+  },
+  {
+    id: "aviation",
+    name: "Aviation & Pilot Training",
+    tagline: "Commercial pilot, aircraft maintenance, cabin crew",
+    icon: Plane,
+    tone: "sun",
+    detail: {
+      about:
+        "Aviation careers cover commercial pilot licensing, aircraft maintenance engineering and cabin crew — combining tech, skill and travel.",
+      eligibility: "12th with PCM (Pilot / AME); 12th any stream (Cabin Crew)",
+      duration: "1.5 to 3 years (incl. flying hours)",
+      admission: "DGCA medical, CPL training entrance, AME CET, institute selection",
+      subjects: ["Aviation Theory", "Navigation", "Meteorology", "Aircraft Systems", "Safety & Regulations"],
+      whoShould: [
+        "Disciplined students fascinated by flight",
+        "Travel lovers who thrive under responsibility",
+        "Aspirants of global aviation careers",
+      ],
+      exams: ["DGCA CPL exams", "AME CET", "Airline Cadet Programmes"],
+      courses: [
+        "Commercial Pilot License (CPL)",
+        "B.Sc Aviation",
+        "Aircraft Maintenance Engineering (AME)",
+        "Cabin Crew / Air Hostess Diploma",
+      ],
+      careers: [
+        "Commercial Pilot",
+        "Aircraft Maintenance Engineer",
+        "Cabin Crew / Flight Attendant",
+        "Airport Operations Manager",
+        "Aviation Trainer",
+      ],
+      scope:
+        "Global aviation is rebounding strongly — with pilot, MRO and cabin-crew shortages projected for the next decade.",
+      skills: ["Discipline", "Calm under pressure", "Technical skill", "Communication", "Situational awareness"],
+    },
+  },
+  {
+    id: "teaching-12",
+    name: "Teaching & Education (B.El.Ed / D.El.Ed)",
+    tagline: "Become an educator for the next generation",
+    icon: School,
+    tone: "warm",
+    detail: {
+      about:
+        "Integrated education degrees and diplomas that prepare students for school teaching at primary and secondary levels.",
+      eligibility: "12th in any stream (50%+)",
+      duration: "2 to 4 years",
+      admission: "CUET, DU B.El.Ed entrance, state D.El.Ed / NTT tests",
+      subjects: ["Child Psychology", "Pedagogy", "Curriculum & Assessment", "Subject Specialisation", "Practice Teaching"],
+      whoShould: [
+        "Patient, communicative and child-friendly students",
+        "Aspirants of school teaching careers",
+        "Those passionate about shaping young minds",
+      ],
+      exams: ["CUET", "DU B.El.Ed Entrance", "State D.El.Ed CETs"],
+      courses: [
+        "B.El.Ed (4 yrs)",
+        "Integrated B.A./B.Sc. B.Ed (4 yrs)",
+        "D.El.Ed / D.Ed (2 yrs)",
+        "Nursery / Pre-primary Teacher Training",
+      ],
+      careers: [
+        "Primary / Secondary School Teacher",
+        "Special Educator",
+        "Curriculum Designer",
+        "Education Consultant",
+        "Ed-tech Content Specialist",
+      ],
+      scope:
+        "Education is a stable, respected career with growing global demand — including in ed-tech, online tutoring and international schools.",
+      skills: ["Patience", "Communication", "Empathy", "Creativity", "Subject mastery"],
+    },
+  },
+];
+
+const OPTIONS_BY_LEVEL: Record<Level, Option[]> = {
+  "10": OPTIONS_AFTER_10,
+  "12": OPTIONS_AFTER_12,
+};
+
+const LEVEL_LABEL: Record<Level, string> = {
+  "10": "After 10th",
+  "12": "After 12th",
+};
+
 // ---------------- UI ----------------
 
 type View =
-  | { kind: "options" }
-  | { kind: "branches"; optionId: string }
-  | { kind: "detail"; optionId: string; branchId?: string };
+  | { kind: "landing" }
+  | { kind: "options"; level: Level }
+  | { kind: "branches"; level: Level; optionId: string }
+  | { kind: "detail"; level: Level; optionId: string; branchId?: string };
 
 function InformationHub() {
-  const [view, setView] = useState<View>({ kind: "options" });
+  const [view, setView] = useState<View>({ kind: "landing" });
 
-  const option = useMemo(
-    () =>
-      view.kind !== "options"
-        ? OPTIONS.find((o) => o.id === view.optionId)
-        : undefined,
-    [view],
-  );
-  const branch = useMemo(
-    () =>
-      view.kind === "detail" && view.branchId && option?.branches
-        ? option.branches.find((b) => b.id === view.branchId)
-        : undefined,
-    [view, option],
-  );
+  const option = useMemo(() => {
+    if (view.kind === "landing" || view.kind === "options") return undefined;
+    return OPTIONS_BY_LEVEL[view.level].find((o) => o.id === view.optionId);
+  }, [view]);
+
+  const branch = useMemo(() => {
+    if (view.kind !== "detail" || !view.branchId || !option?.branches) return undefined;
+    return option.branches.find((b) => b.id === view.branchId);
+  }, [view, option]);
 
   return (
     <div className="min-h-screen bg-hero">
@@ -779,24 +1275,45 @@ function InformationHub() {
       <main className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-32 sm:px-6 sm:pt-36">
         <Breadcrumbs view={view} option={option} branch={branch} onNavigate={setView} />
 
-        {view.kind === "options" && <OptionsView onSelect={setView} />}
-        {view.kind === "branches" && option && (
-          <BranchesView option={option} onSelect={setView} onBack={() => setView({ kind: "options" })} />
-        )}
-        {view.kind === "detail" && option && (
-          <DetailView
-            option={option}
-            branch={branch}
-            onBack={() =>
-              branch
-                ? setView({ kind: "branches", optionId: option.id })
-                : setView({ kind: "options" })
-            }
-          />
-        )}
+        <div key={viewKey(view)} className="animate-fade-in">
+          {view.kind === "landing" && <LandingView onSelect={setView} />}
+          {view.kind === "options" && (
+            <OptionsView
+              level={view.level}
+              onSelect={setView}
+              onBack={() => setView({ kind: "landing" })}
+            />
+          )}
+          {view.kind === "branches" && option && (
+            <BranchesView
+              level={view.level}
+              option={option}
+              onSelect={setView}
+              onBack={() => setView({ kind: "options", level: view.level })}
+            />
+          )}
+          {view.kind === "detail" && option && (
+            <DetailView
+              option={option}
+              branch={branch}
+              onBack={() =>
+                branch
+                  ? setView({ kind: "branches", level: (view as { level: Level }).level, optionId: option.id })
+                  : setView({ kind: "options", level: (view as { level: Level }).level })
+              }
+            />
+          )}
+        </div>
       </main>
     </div>
   );
+}
+
+function viewKey(v: View): string {
+  if (v.kind === "landing") return "landing";
+  if (v.kind === "options") return `options-${v.level}`;
+  if (v.kind === "branches") return `branches-${v.level}-${v.optionId}`;
+  return `detail-${v.level}-${v.optionId}-${v.branchId ?? ""}`;
 }
 
 function Breadcrumbs({
@@ -810,31 +1327,36 @@ function Breadcrumbs({
   branch?: Branch;
   onNavigate: (v: View) => void;
 }) {
+  const level = view.kind !== "landing" ? view.level : undefined;
   return (
     <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm font-medium text-foreground/70">
       <Link to="/" className="hover:text-foreground">Home</Link>
       <ChevronRight className="h-4 w-4 opacity-60" />
       <button
-        onClick={() => onNavigate({ kind: "options" })}
-        className="hover:text-foreground"
+        onClick={() => onNavigate({ kind: "landing" })}
+        className={view.kind === "landing" ? "text-foreground" : "hover:text-foreground"}
       >
         Information Hub
       </button>
-      <ChevronRight className="h-4 w-4 opacity-60" />
-      <button
-        onClick={() => onNavigate({ kind: "options" })}
-        className={view.kind === "options" ? "text-foreground" : "hover:text-foreground"}
-      >
-        After 10th
-      </button>
-      {option && (
+      {level && (
+        <>
+          <ChevronRight className="h-4 w-4 opacity-60" />
+          <button
+            onClick={() => onNavigate({ kind: "options", level })}
+            className={view.kind === "options" ? "text-foreground" : "hover:text-foreground"}
+          >
+            {LEVEL_LABEL[level]}
+          </button>
+        </>
+      )}
+      {option && level && (
         <>
           <ChevronRight className="h-4 w-4 opacity-60" />
           <button
             onClick={() =>
               option.branches
-                ? onNavigate({ kind: "branches", optionId: option.id })
-                : onNavigate({ kind: "detail", optionId: option.id })
+                ? onNavigate({ kind: "branches", level, optionId: option.id })
+                : onNavigate({ kind: "detail", level, optionId: option.id })
             }
             className={view.kind === "branches" ? "text-foreground" : "hover:text-foreground"}
           >
@@ -885,6 +1407,120 @@ function SectionHeader({
   );
 }
 
+// ---------------- Landing (After 10th / After 12th) ----------------
+
+function LandingView({ onSelect }: { onSelect: (v: View) => void }) {
+  const cards: {
+    level: Level;
+    title: string;
+    subtitle: string;
+    blurb: string;
+    icon: Icon;
+    tone: "warm" | "cool" | "sun";
+    glyphs: Icon[];
+  }[] = [
+    {
+      level: "10",
+      title: "After 10th",
+      subtitle: "Streams, diplomas & skill paths",
+      blurb:
+        "Discover Science, Commerce, Arts and skill-based options like Polytechnic, ITI, IIIT/RGUKT, Paramedical and more.",
+      icon: GraduationCap,
+      tone: "warm",
+      glyphs: [Atom, Briefcase, Palette, Wrench],
+    },
+    {
+      level: "12",
+      title: "After 12th",
+      subtitle: "Degrees, professional & career courses",
+      blurb:
+        "Explore Engineering, Medical, Commerce, Law, Design, Defence, Aviation, Pure Sciences, Hospitality and more.",
+      icon: Rocket,
+      tone: "cool",
+      glyphs: [Cpu, Stethoscope, Scale, Plane],
+    },
+  ];
+
+  return (
+    <>
+      <SectionHeader
+        eyebrow="Information Hub"
+        title="Choose Your Career Stage"
+        subtitle="Pick where you are in your journey — we'll guide you through every stream, branch and career path."
+      />
+      <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
+        {cards.map((c, i) => {
+          const Icon = c.icon;
+          return (
+            <Reveal key={c.level} delay={i * 90}>
+              <button
+                onClick={() => onSelect({ kind: "options", level: c.level })}
+                className="group relative h-full w-full overflow-hidden rounded-[2rem] glass-strong p-8 text-left transition-all duration-500 hover:-translate-y-2 hover:shadow-glow sm:p-10"
+              >
+                <div
+                  aria-hidden
+                  className={`absolute -right-20 -top-20 h-64 w-64 rounded-full ${TONE[c.tone]} opacity-40 blur-3xl transition-all duration-700 group-hover:opacity-70 group-hover:scale-110`}
+                />
+                <div
+                  aria-hidden
+                  className={`absolute -left-16 -bottom-16 h-48 w-48 rounded-full ${TONE[c.tone]} opacity-25 blur-3xl transition-all duration-700 group-hover:opacity-50`}
+                />
+
+                {/* Floating educational glyphs */}
+                <div aria-hidden className="pointer-events-none absolute inset-0">
+                  {c.glyphs.map((G, gi) => {
+                    const positions = [
+                      "right-6 top-8",
+                      "right-16 top-24",
+                      "right-10 bottom-24",
+                      "right-24 bottom-10",
+                    ];
+                    return (
+                      <G
+                        key={gi}
+                        className={`absolute ${positions[gi]} h-7 w-7 text-foreground/30 animate-float-slow`}
+                        strokeWidth={2}
+                      />
+                    );
+                  })}
+                </div>
+
+                <div className="relative flex items-center gap-4">
+                  <div
+                    className={`grid h-20 w-20 place-items-center rounded-3xl ${TONE[c.tone]} text-white shadow-glow transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}
+                  >
+                    <Icon className="h-10 w-10" strokeWidth={2.2} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-foreground/55">
+                      Career stage
+                    </p>
+                    <h3 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                      {c.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="relative mt-5 text-base font-semibold text-foreground/80">
+                  {c.subtitle}
+                </p>
+                <p className="relative mt-2 max-w-md text-sm text-foreground/70">
+                  {c.blurb}
+                </p>
+
+                <div className="relative mt-7 inline-flex items-center gap-2 rounded-full bg-white/70 px-5 py-2.5 text-sm font-bold text-primary shadow-soft backdrop-blur transition-all group-hover:gap-3 group-hover:bg-white">
+                  Explore {c.title}
+                  <ChevronRight className="h-4 w-4" />
+                </div>
+              </button>
+            </Reveal>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
 function OptionCard({
   option,
   index,
@@ -921,24 +1557,34 @@ function OptionCard({
   );
 }
 
-function OptionsView({ onSelect }: { onSelect: (v: View) => void }) {
+function OptionsView({
+  level,
+  onSelect,
+  onBack,
+}: {
+  level: Level;
+  onSelect: (v: View) => void;
+  onBack: () => void;
+}) {
+  const options = OPTIONS_BY_LEVEL[level];
   return (
     <>
+      <BackButton onClick={onBack} label="Information Hub" />
       <SectionHeader
-        eyebrow="Information Hub · After 10th"
-        title="Main Career Options After 10th"
+        eyebrow={`Information Hub · ${LEVEL_LABEL[level]}`}
+        title={`Main Career Options ${LEVEL_LABEL[level]}`}
         subtitle="Pick a path to explore streams, sub-branches and detailed career guidance crafted just for you."
       />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {OPTIONS.map((opt, i) => (
+        {options.map((opt, i) => (
           <OptionCard
             key={opt.id}
             option={opt}
             index={i}
             onClick={() =>
               opt.branches
-                ? onSelect({ kind: "branches", optionId: opt.id })
-                : onSelect({ kind: "detail", optionId: opt.id })
+                ? onSelect({ kind: "branches", level, optionId: opt.id })
+                : onSelect({ kind: "detail", level, optionId: opt.id })
             }
           />
         ))}
@@ -948,10 +1594,12 @@ function OptionsView({ onSelect }: { onSelect: (v: View) => void }) {
 }
 
 function BranchesView({
+  level,
   option,
   onSelect,
   onBack,
 }: {
+  level: Level;
   option: Option;
   onSelect: (v: View) => void;
   onBack: () => void;
@@ -959,7 +1607,7 @@ function BranchesView({
   const Icon = option.icon;
   return (
     <>
-      <BackButton onClick={onBack} label="All Options" />
+      <BackButton onClick={onBack} label={`All ${LEVEL_LABEL[level]} Options`} />
       <Reveal>
         <div className="mb-10 flex flex-col items-center text-center">
           <div className={`grid h-16 w-16 place-items-center rounded-2xl ${TONE[option.tone]} text-white shadow-glow`}>
@@ -980,7 +1628,7 @@ function BranchesView({
           return (
             <Reveal key={b.id} delay={i * 70}>
               <button
-                onClick={() => onSelect({ kind: "detail", optionId: option.id, branchId: b.id })}
+                onClick={() => onSelect({ kind: "detail", level, optionId: option.id, branchId: b.id })}
                 className="group relative h-full w-full overflow-hidden rounded-3xl glass p-6 text-left transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glow"
               >
                 <div
