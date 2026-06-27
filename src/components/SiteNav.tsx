@@ -6,7 +6,7 @@ type NavItem = { label: string; href?: string; to?: string };
 
 const NAV: NavItem[] = [
   { label: "Home", to: "/" },
-  { label: "About", href: "/#about" },
+  { label: "About", to: "/about" },
   { label: "Information Hub", to: "/information-hub" },
   { label: "Skill Development", to: "/skill-development" },
 ];
