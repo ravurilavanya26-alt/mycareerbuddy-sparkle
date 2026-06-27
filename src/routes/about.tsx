@@ -17,6 +17,8 @@ import {
   Rocket,
   Layers,
   Smile,
+  User,
+  HandHelping,
 } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { Reveal } from "@/components/Reveal";
