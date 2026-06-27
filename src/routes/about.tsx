@@ -317,8 +317,8 @@ function About() {
               { icon: School, title: "Students after 10th", tone: "warm" },
               { icon: GraduationCap, title: "Students after 12th", tone: "cool" },
               { icon: Users, title: "Parents", tone: "sun" },
-              { icon: ChalkboardTeacher, title: "Teachers", tone: "warm" },
-              { icon: HandshakeIcon, title: "Career Guidance Programs", tone: "cool" },
+              { icon: User, title: "Teachers", tone: "warm" },
+              { icon: HandHelping, title: "Career Guidance Programs", tone: "cool" },
             ].map((c, i) => (
               <Reveal key={c.title} delay={i * 70}>
                 <div className="group relative h-full overflow-hidden rounded-3xl bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-2 hover:shadow-glow text-center">
