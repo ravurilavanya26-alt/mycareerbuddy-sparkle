@@ -1105,9 +1105,6 @@ function HeroAndCategories({ onPick }: { onPick: (id: string) => void }) {
                   <div className="grid h-14 w-14 place-items-center rounded-2xl bg-white/85 shadow-soft transition-transform duration-300 group-hover:scale-110">
                     <cat.icon className="h-7 w-7 text-foreground/80" strokeWidth={1.8} />
                   </div>
-                  <div className="font-display text-3xl font-extrabold text-foreground/30 transition-colors group-hover:text-foreground/60">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
                 </div>
 
                 <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight">
