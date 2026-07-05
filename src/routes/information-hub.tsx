@@ -35,6 +35,7 @@ import {
   ShieldCheck,
   Code2,
   School,
+  Globe,
 } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { Reveal } from "@/components/Reveal";
