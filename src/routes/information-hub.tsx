@@ -35,6 +35,7 @@ import {
   ShieldCheck,
   Code2,
   School,
+  Globe,
 } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { Reveal } from "@/components/Reveal";
@@ -1830,9 +1831,57 @@ function DetailView({
             <PillList items={detail.skills} />
           </InfoBlock>
         </Reveal>
+
+        {detail.exams && officialResources(detail.exams).length > 0 && (
+          <Reveal delay={540}>
+            <InfoBlock icon={Globe} title="🌐 Official Resources" tone="warm">
+              <ul className="space-y-3">
+                {officialResources(detail.exams).map(({ exam, body }) => (
+                  <li key={exam} className="rounded-xl bg-white/70 px-4 py-3 shadow-soft">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/55">
+                      {exam} · Official Website
+                    </p>
+                    <p className="mt-0.5 text-sm font-semibold text-foreground">{body}</p>
+                  </li>
+                ))}
+              </ul>
+            </InfoBlock>
+          </Reveal>
+        )}
       </div>
     </>
   );
+}
+
+function officialResources(exams: string[]): { exam: string; body: string }[] {
+  const seen = new Set<string>();
+  const out: { exam: string; body: string }[] = [];
+  for (const raw of exams) {
+    const body = officialBodyFor(raw);
+    if (!body) continue;
+    const key = `${raw}|${body}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ exam: raw, body });
+  }
+  return out;
+}
+
+function officialBodyFor(exam: string): string | null {
+  const e = exam.toLowerCase();
+  if (e.includes("jee")) return "National Testing Agency (NTA)";
+  if (e.includes("neet")) return "National Testing Agency (NTA)";
+  if (e.includes("gate")) return "IIT / IISc (Organizing Institute)";
+  if (e.includes("bitsat")) return "BITS Pilani Admissions";
+  if (e.includes("ap eapcet") || e.includes("ap eamcet")) return "APSCHE";
+  if (e.includes("ts eapcet") || e.includes("ts eamcet")) return "TGCHE";
+  if (e.includes("eamcet") || e.includes("eapcet")) return "APSCHE / TGCHE";
+  if (e.includes("cuet")) return "National Testing Agency (NTA)";
+  if (e.includes("clat")) return "Consortium of National Law Universities";
+  if (e.includes("nda")) return "Union Public Service Commission (UPSC)";
+  if (e.includes("nift")) return "National Testing Agency (NTA)";
+  if (e.includes("nid")) return "National Institute of Design";
+  return null;
 }
 
 function MetaPill({ label, value }: { label: string; value: string }) {

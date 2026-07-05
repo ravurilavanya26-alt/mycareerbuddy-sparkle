@@ -1262,9 +1262,107 @@ function DetailView({
           </Reveal>
         ))}
       </div>
+
+      <ResourceCards categoryId={category.id} subId={sub.id} />
     </section>
   );
 }
+
+// ---------------- Resource cards (Learn From / Practice On) ----------------
+
+const RESOURCES: Record<string, { learn: string[]; practice: string[] }> = {
+  "programming:java": {
+    learn: ["GeeksforGeeks", "W3Schools", "Oracle Documentation", "Programiz"],
+    practice: ["HackerRank", "LeetCode", "CodeChef", "Codeforces"],
+  },
+  "programming:python": {
+    learn: ["Python Official Documentation", "GeeksforGeeks", "Programiz", "W3Schools"],
+    practice: ["HackerRank", "LeetCode", "CodeChef"],
+  },
+  "programming:c": {
+    learn: ["GeeksforGeeks", "TutorialsPoint", "Programiz"],
+    practice: ["HackerRank", "CodeChef", "LeetCode"],
+  },
+  "programming:*": {
+    learn: ["GeeksforGeeks", "W3Schools", "Programiz", "TutorialsPoint"],
+    practice: ["HackerRank", "LeetCode", "CodeChef", "Codeforces"],
+  },
+  "communication:*": {
+    learn: ["British Council", "BBC Learning English", "Coursera", "Toastmasters"],
+    practice: ["TED Talks", "Duolingo", "Toastmasters Practice"],
+  },
+  "soft-skills:*": {
+    learn: ["Coursera", "LinkedIn Learning", "Alison", "edX"],
+    practice: ["Team Activities", "Group Discussions", "Mock Interviews"],
+  },
+  "digital:*": {
+    learn: ["Google Digital Garage", "Canva Design School", "Microsoft Learn", "HubSpot Academy"],
+    practice: ["Canva", "Figma", "Google Workspace"],
+  },
+  "aptitude:*": {
+    learn: ["IndiaBix", "GeeksforGeeks", "PrepInsta", "FreshersNow"],
+    practice: ["IndiaBix Practice", "Testbook", "HackerRank Aptitude"],
+  },
+  "career-readiness:*": {
+    learn: ["LinkedIn Learning", "Naukri Learning", "Coursera", "FutureLearn"],
+    practice: ["LinkedIn", "Internshala", "Naukri", "Indeed"],
+  },
+};
+
+function ResourceCards({ categoryId, subId }: { categoryId: string; subId: string }) {
+  const res =
+    RESOURCES[`${categoryId}:${subId}`] ?? RESOURCES[`${categoryId}:*`] ?? null;
+  if (!res) return null;
+
+  return (
+    <div className="mt-6 grid gap-5 md:grid-cols-2">
+      <Reveal>
+        <div className="relative h-full overflow-hidden rounded-2xl glass-strong p-6 shadow-soft">
+          <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[color:var(--peach)]/40 blur-2xl" />
+          <div className="flex items-center gap-3">
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/85 shadow-soft">
+              <BookOpen className="h-5 w-5 text-foreground/80" strokeWidth={1.8} />
+            </div>
+            <h3 className="font-display text-lg font-extrabold tracking-tight">
+              📚 Learn From
+            </h3>
+          </div>
+          <ul className="mt-4 space-y-2 text-foreground/80">
+            {res.learn.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--coral)]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+
+      <Reveal delay={80}>
+        <div className="relative h-full overflow-hidden rounded-2xl glass-strong p-6 shadow-soft">
+          <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[color:var(--lilac)]/40 blur-2xl" />
+          <div className="flex items-center gap-3">
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/85 shadow-soft">
+              <Rocket className="h-5 w-5 text-foreground/80" strokeWidth={1.8} />
+            </div>
+            <h3 className="font-display text-lg font-extrabold tracking-tight">
+              💻 Practice On
+            </h3>
+          </div>
+          <ul className="mt-4 space-y-2 text-foreground/80">
+            {res.practice.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--lilac)]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
 
 // ---------------- Back button ----------------
 
