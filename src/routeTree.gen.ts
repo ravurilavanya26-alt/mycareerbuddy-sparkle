@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SkillDevelopmentRouteImport } from './routes/skill-development'
 import { Route as InformationHubRouteImport } from './routes/information-hub'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -23,6 +24,11 @@ const SkillDevelopmentRoute = SkillDevelopmentRouteImport.update({
 const InformationHubRoute = InformationHubRouteImport.update({
   id: '/information-hub',
   path: '/information-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -44,6 +50,7 @@ const ApiChatRoute = ApiChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/information-hub': typeof InformationHubRoute
   '/skill-development': typeof SkillDevelopmentRoute
   '/api/chat': typeof ApiChatRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/information-hub': typeof InformationHubRoute
   '/skill-development': typeof SkillDevelopmentRoute
   '/api/chat': typeof ApiChatRoute
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/information-hub': typeof InformationHubRoute
   '/skill-development': typeof SkillDevelopmentRoute
   '/api/chat': typeof ApiChatRoute
@@ -68,15 +77,23 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/information-hub'
     | '/skill-development'
     | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/information-hub' | '/skill-development' | '/api/chat'
+  to:
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/information-hub'
+    | '/skill-development'
+    | '/api/chat'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/auth'
     | '/information-hub'
     | '/skill-development'
     | '/api/chat'
@@ -85,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   InformationHubRoute: typeof InformationHubRoute
   SkillDevelopmentRoute: typeof SkillDevelopmentRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -104,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/information-hub'
       fullPath: '/information-hub'
       preLoaderRoute: typeof InformationHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -133,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   InformationHubRoute: InformationHubRoute,
   SkillDevelopmentRoute: SkillDevelopmentRoute,
   ApiChatRoute: ApiChatRoute,
