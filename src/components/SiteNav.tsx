@@ -84,6 +84,24 @@ export function SiteNav() {
           ))}
         </ul>
 
+        <div className="hidden items-center gap-2 md:flex">
+          {user ? (
+            <button
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-1.5 rounded-full bg-secondary/70 px-4 py-2 text-sm font-semibold text-foreground/85 transition-colors hover:bg-secondary"
+            >
+              <LogOut className="h-4 w-4" /> Logout
+            </button>
+          ) : (
+            <Link
+              to="/auth"
+              className="inline-flex items-center gap-1.5 rounded-full bg-warm px-4 py-2 text-sm font-bold text-white shadow-glow transition-transform hover:scale-[1.03]"
+            >
+              <LogIn className="h-4 w-4" /> Login
+            </Link>
+          )}
+        </div>
+
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
@@ -99,6 +117,27 @@ export function SiteNav() {
             {NAV.map((item) => (
               <li key={item.label}>{renderLink(item, () => setOpen(false), mobileLinkCls)}</li>
             ))}
+            <li className="mt-2 border-t border-white/50 pt-2">
+              {user ? (
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    handleSignOut();
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-foreground/85 hover:bg-secondary/70"
+                >
+                  <LogOut className="h-4 w-4" /> Logout
+                </button>
+              ) : (
+                <Link
+                  to="/auth"
+                  onClick={() => setOpen(false)}
+                  className="flex w-full items-center gap-2 rounded-xl bg-warm px-4 py-3 text-base font-bold text-white"
+                >
+                  <LogIn className="h-4 w-4" /> Login
+                </Link>
+              )}
+            </li>
           </ul>
         </div>
       )}
